@@ -1,44 +1,64 @@
-# Year-End Expenses & Sales Summary
+# Year-End Close: Expenses vs Sales Summary with Reconciliation Checks
 
 **Google Sheets | Dec 2026 | Freelance, year-end close for a retail business**
 
-> This repository is a demo rebuilt with made-up sample data. It shows the design and logic of the real project; no client or employer data is included.
+One all-formula summary of the year's money out against monthly sales, where every figure can be traced back to its source and is checked before the year is closed.
 
-## The problem
-At the end of the year, the money spent was spread across separate files: supplier payments, the fit-out of a new branch, salaries and small payments made from the shop that were never recorded in the shift sheet. Sales were in another file. Nobody had one place showing the year's total money out against total sales.
+> **Note:** This is a demo rebuilt with made-up data. It shows how the real system was designed and built; no client or employer data is included.
 
-## What the summary does
-- Brings the year's **money out** into four lines: suppliers, new branch fit-out, salaries and unrecorded shop payments.
-- Each line has **its own tab** with every item listed, so any total can be traced back to its source rows.
-- **Salaries** show net salary and advances separately, then the total paid, so advances are not counted twice.
-- **Sales** are listed month by month next to the money out, with a total under each side.
-- A **Checks** tab compares every summary figure with its source and flags any difference, the same way the real summary was reviewed before closing the year.
-- Everything is **formulas**: change a source row and the summary updates.
+## The problem it solved
 
-## Sheet structure
-| Tab | Purpose |
+- At the end of the year, spending was spread across separate files: suppliers, a new branch fit-out, salaries, and small shop payments never recorded in the shift sheet.
+- Sales were in yet another file.
+- Nobody had one place showing the year's total money out against total sales.
+
+## What's inside
+
+| Tab / File | What it holds |
 |---|---|
-| Summary | Money out (4 lines) and monthly sales, with totals |
-| Checks | Summary vs source for each line: Match or Check |
+| Summary | Money out in four lines next to monthly sales, with a total under each side |
+| Checks | Each summary figure compared with its source: Match or Check |
 | Supplier_Payments | Every payment to suppliers |
 | New_Branch_Fitout | Fit-out costs itemised by type |
-| Salaries | Net salaries, advances and total paid per person |
-| Salaries_Net, Salaries_Advances | Per person, per month |
+| Salaries, Salaries_Net, Salaries_Advances | Net salaries and advances per person per month, and total paid |
 | Shop_Unrecorded | Payments made from the shop but not in the shift sheet |
 | Monthly_Sales | Sales per month |
 
+## How I built it
+
+| Step | What I did | Tools |
+|---|---|---|
+| 1 | Agreed the four lines of money out: suppliers, new branch fit-out, salaries and unrecorded shop payments | Planning |
+| 2 | Gave each line its own tab listing every item, so any total can be traced back | Google Sheets |
+| 3 | Brought in salaries as net salary plus advances, kept separate so nothing is counted twice | SUM, cross-sheet references |
+| 4 | Brought in sales month by month | VLOOKUP |
+| 5 | Built the summary with money out on one side, sales on the other and a total under each | SUM, formatting |
+| 6 | Added a Checks tab that compares every summary figure with its source and flags any difference | IF, conditional formatting |
+| 7 | Reviewed each difference back to its source sheet before closing the year | Manual review, AI assistant (Claude) |
+
+## Result
+
+- The year's money out and sales are in one place, all by formula.
+- Every figure has its details one click away.
+- Differences between files are found and explained before the year is reported.
+
 ## Key formulas
+
 ```
 Suppliers total      =SUM(Supplier_Payments!D:D)
-Month from a date    =TEXT(A2,"mmm")
 Salaries total paid  =B2+C2            (net + advances)
 Monthly sales        =VLOOKUP(D2,Monthly_Sales!A:B,2,FALSE)
 Check                =IF(B2-C2=0,"Match","Check")
 ```
-In the summary, the word Total is red and its value green, so the two totals stand out.
 
-## Sample file
-[`sample/year_end_summary_sample.xlsx`](sample/year_end_summary_sample.xlsx): one year of made-up payments, fit-out items, salaries and sales for a shop with 5 suppliers and 8 employees.
+## Tools used
+
+Google Sheets, SUM / SUMIF, VLOOKUP, Cross-sheet references, Conditional formatting, AI assistant (Claude)
+
+## Try the sample
+
+Download [`sample/year_end_summary_sample.xlsx`](sample/year_end_summary_sample.xlsx): one year of made-up payments, fit-out items, salaries and sales for a shop with 5 suppliers and 8 employees.
 
 ## Skill this project added
-Closing a year: pulling several systems into one all-formula summary and reconciling each figure back to its source before reporting it.
+
+Closing a year: pulling several systems into one summary and reconciling every figure back to its source.
