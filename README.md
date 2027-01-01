@@ -15,14 +15,13 @@ One all-formula summary of the year's money out against monthly sales, where eve
 
 | | Real project | This demo |
 |---|---|---|
-| Supplier and expense accounts | 24 | 5 suppliers |
-| Payments to suppliers | 41 | 90 |
-| Branch fit-out items | 123 items in 13 types | 25 items in 6 types |
-| People on payroll | 18 | 8 employees |
+| Supplier and expense accounts | 24 | 10 suppliers |
+| Payments to suppliers | 41 | 100 |
+| Branch fit-out items | 123 items in 13 types | 50 items in 10 types |
+| People on payroll | 18 | 10 employees |
 | Period | 12 months of 2026 | One year |
 
 <sub>Real figures are counts only, from the client's sheets. No amounts, prices or names are shared.</sub>
-
 
 ### Project details
 
@@ -37,21 +36,58 @@ One all-formula summary of the year's money out against monthly sales, where eve
 
 ## Contents
 
-[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
+[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
 
-## The problem it solved
+## The problem
 
-- At the end of the year, spending was spread across separate files: suppliers, a new branch fit-out, salaries, and small shop payments never recorded in the shift sheet.
-- Sales were in yet another file.
-- Nobody had one place showing the year's total money out against total sales.
+At the end of 2026 a perfume retailer's money was spread over separate sheets: 24 supplier accounts, a new branch fit-out with 123 items, payroll for 18 people, and shop payments that never reached the shift sheet. There was no single page showing the year's money out against sales, and no proof the totals were right.
 
-## Before and after
+## Questions this project answers
 
-| Before | After |
-|---|---|
-| Spending spread across separate files. | Money out and sales in one all-formula summary. |
-| Sales in yet another file. | Every figure traceable to its own tab. |
-| No single view of money out against sales. | A Checks tab proves each figure before closing the year. |
+1. How much was paid to suppliers, month by month and in total?
+2. What did the new branch fit-out cost, and on what?
+3. What did salaries cost for the year, including advances?
+4. Which shop payments were never recorded, and how much were they?
+5. What was total money out against sales, and does every figure match its source?
+
+## How each question is answered
+
+### 1. How much was paid to suppliers, month by month and in total?
+
+Every supplier payment is listed with its date, month, supplier and method, and totalled by formula for the summary.
+
+- **This demo:** 100 payments to 10 suppliers, 15,500,000 in total.
+- **Where in the sheet:** `Supplier_Payments`
+
+### 2. What did the new branch fit-out cost, and on what?
+
+Each fit-out item is listed with its type as a coloured dropdown, so the cost can be read by type of work as well as in total.
+
+- **Real project:** 123 items in 13 types.
+- **This demo:** 50 items in 10 types, 810,000 in total.
+- **Where in the sheet:** `New_Branch_Fitout`
+
+### 3. What did salaries cost for the year, including advances?
+
+Net salaries and advances are kept in two month-by-month grids and added per employee, so advances are never counted twice.
+
+- **This demo:** 10 employees over 12 months, 1,072,700 net + 35,000 advances = 1,107,700.
+- **Where in the sheet:** `Salaries_Net` · `Salaries_Advances` · `Salaries`
+
+### 4. Which shop payments were never recorded, and how much were they?
+
+Payments made from the shop cash that never reached the shift sheet are collected in one list, so they are counted in the year instead of lost.
+
+- **This demo:** 10 payments, 9,450 in total.
+- **Where in the sheet:** `Shop_Unrecorded`
+
+### 5. What was total money out against sales, and does every figure match its source?
+
+The summary puts money out by type beside sales by month. A checks tab compares every summary total with its source list and shows Match or a difference.
+
+- **Real project:** the checks caught 4 to 10 figures that were fixed before the year was closed.
+- **This demo:** 17,427,150 out against 18,290,000 in sales (862,850 difference), with all 5 checks showing Match.
+- **Where in the sheet:** `Summary` · `Checks`
 
 ## How it works
 
@@ -111,7 +147,7 @@ Each fit-out cost for the new branch, grouped by type.
 
 **Fit-out type dropdown**
 
-Paint and finishing, furniture, air conditioning, shelving, lighting and signage.
+Ten types, each in its own colour: glass and mirrors, electrical works, lighting, flooring, shelving, security cameras, paint and finishing, air conditioning, signage and furniture.
 
 <img src="assets/walkthrough/03b-fitout-type-dropdown.png" alt="Fit-out type dropdown" width="100%">
 
@@ -163,12 +199,6 @@ The year on one page: money out by type, sales by month, and sales minus money o
 | **6** | Added a Checks tab that compares every summary figure with its source and flags any difference | IF, conditional formatting |
 | **7** | Reviewed each difference back to its source sheet before closing the year | Manual review |
 
-## Outcome
-
-- The year's money out and sales are in one place, all by formula.
-- Every figure has its details one click away.
-- Differences between files are found and explained before the year is reported.
-
 ## Key formulas
 
 ```
@@ -184,7 +214,11 @@ Check                =IF(B2-C2=0,"Match","Check")
 
 ## Try the sample
 
-Download [`sample/year_end_summary_sample.xlsx`](sample/year_end_summary_sample.xlsx): one year of made-up payments, fit-out items, salaries and sales for a shop with 5 suppliers and 8 employees.
+Download [`sample/year_end_summary_sample.xlsx`](sample/year_end_summary_sample.xlsx): one year of made-up data for a shop with 10 suppliers (100 payments), 50 fit-out items and 10 employees.
+
+## Keywords
+
+`year-end closing` · `expense summary` · `financial reconciliation` · `cash out vs sales` · `audit checks` · `small business accounting` · `financial reporting` · `Google Sheets` · `Excel`
 
 ## Skill this project added
 
