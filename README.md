@@ -23,6 +23,18 @@ One all-formula summary of the year's money out against monthly sales, where eve
 
 <sub>Real figures are counts only, from the client's sheets. No amounts, prices or names are shared.</sub>
 
+
+### Project details
+
+| | |
+|---|---|
+| **Role** | Designed and built it on my own as a freelance project, from the plan to the final checks |
+| **Client** | A perfume retail business with a shop, a new branch being fitted out and an online team |
+| **Timeline** | Built at the end of December 2026 to close the 2026 year |
+| **Inputs combined** | The supplier accounts sheet, the new branch fit-out list, the attendance and payroll workbook (salaries and monthly sales) and the shop payments that never reached the shift sheet |
+| **Quality checks** | Every line on the summary is checked against its source sheet. The review confirmed that a salaries line inside the supplier sheet was a separate item and not counted twice, and that a low sales month was real and not a data error |
+| **Used by** | The business owner, to see the whole year of money out against sales on one page |
+
 ## Contents
 
 [Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
