@@ -34,7 +34,7 @@ One all-formula summary of the year's money out against monthly sales, where eve
 | 4 | Brought in sales month by month | VLOOKUP |
 | 5 | Built the summary with money out on one side, sales on the other and a total under each | SUM, formatting |
 | 6 | Added a Checks tab that compares every summary figure with its source and flags any difference | IF, conditional formatting |
-| 7 | Reviewed each difference back to its source sheet before closing the year | Manual review, AI assistant (Claude) |
+| 7 | Reviewed each difference back to its source sheet before closing the year | Manual review |
 
 ## Result
 
@@ -53,7 +53,7 @@ Check                =IF(B2-C2=0,"Match","Check")
 
 ## Tools used
 
-Google Sheets, SUM / SUMIF, VLOOKUP, Cross-sheet references, Conditional formatting, AI assistant (Claude)
+Google Sheets, SUM / SUMIF, VLOOKUP, Cross-sheet references, Conditional formatting
 
 ## Try the sample
 
