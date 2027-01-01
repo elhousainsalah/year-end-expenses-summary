@@ -8,7 +8,7 @@
 At the end of the year, the money spent was spread across separate files: supplier payments, the fit-out of a new branch, salaries and small payments made from the shop that were never recorded in the shift sheet. Sales were in another file. Nobody had one place showing the year's total money out against total sales.
 
 ## What the summary does
-- Brings the year's **money out** into four lines: suppliers, new branch fit-out, salaries and "Missed Store" payments.
+- Brings the year's **money out** into four lines: suppliers, new branch fit-out, salaries and unrecorded shop payments.
 - Each line has **its own tab** with every item listed, so any total can be traced back to its source rows.
 - **Salaries** show net salary and advances separately, then the total paid, so advances are not counted twice.
 - **Sales** are listed month by month next to the money out, with a total under each side.
@@ -24,7 +24,7 @@ At the end of the year, the money spent was spread across separate files: suppli
 | New_Branch_Fitout | Fit-out costs itemised by type |
 | Salaries | Net salaries, advances and total paid per person |
 | Salaries_Net, Salaries_Advances | Per person, per month |
-| Missed_Store | Payments made from the shop but not in the shift sheet |
+| Shop_Unrecorded | Payments made from the shop but not in the shift sheet |
 | Monthly_Sales | Sales per month |
 
 ## Key formulas
