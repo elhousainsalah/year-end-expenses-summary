@@ -30,9 +30,9 @@ One all-formula summary of the year's money out against monthly sales, where eve
 |---|---|
 | **Role** | Designed and built it on my own as a freelance project, from the plan to the final checks |
 | **Client** | A perfume retail business with a shop, a new branch being fitted out and an online team |
-| **Timeline** | Built at the end of December 2026 to close the 2026 year |
+| **Timeline** | About a week of work spread over separate sessions, closed in December 2026 (the date is when the last task was done): first every source sheet, then the summary that combines them. Once built, the yearly totals update by themselves |
 | **Inputs combined** | The supplier accounts sheet, the new branch fit-out list, the attendance and payroll workbook (salaries and monthly sales) and the shop payments that never reached the shift sheet |
-| **Quality checks** | Every line on the summary is checked against its source sheet. The review confirmed that a salaries line inside the supplier sheet was a separate item and not counted twice, and that a low sales month was real and not a data error |
+| **Quality checks** | Every line on the summary is checked against its source sheet. The checks caught 4 to 10 figures that were fixed before the year was closed, confirmed that a salaries line inside the supplier sheet was a separate item and not counted twice, and that a low sales month was real and not a data error |
 | **Used by** | The business owner, to see the whole year of money out against sales on one page |
 
 ## Contents
