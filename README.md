@@ -11,6 +11,18 @@ One all-formula summary of the year's money out against monthly sales, where eve
 > [!NOTE]
 > This is a demo rebuilt with **made-up data**. It shows how the real system was designed and built; no client or employer data is included.
 
+### Real project vs this demo
+
+| | Real project | This demo |
+|---|---|---|
+| Supplier and expense accounts | 24 | 5 suppliers |
+| Payments to suppliers | 41 | 90 |
+| Branch fit-out items | 123 items in 13 types | 25 items in 6 types |
+| People on payroll | 18 | 8 employees |
+| Period | 12 months of 2026 | One year |
+
+<sub>Real figures are counts only, from the client's sheets. No amounts, prices or names are shared.</sub>
+
 ## Contents
 
 [Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
