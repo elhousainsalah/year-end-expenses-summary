@@ -13,7 +13,7 @@ One all-formula summary of the year's money out against monthly sales, where eve
 
 ## Contents
 
-[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
+[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
 
 ## The problem it solved
 
@@ -45,13 +45,13 @@ flowchart LR
 
 | Tab / File | What it holds |
 |---|---|
-| Summary | Money out in four lines next to monthly sales, with a total under each side |
-| Checks | Each summary figure compared with its source: Match or Check |
+| Monthly_Sales | Sales per month |
 | Supplier_Payments | Every payment to suppliers |
 | New_Branch_Fitout | Fit-out costs itemised by type |
 | Salaries, Salaries_Net, Salaries_Advances | Net salaries and advances per person per month, and total paid |
 | Shop_Unrecorded | Payments made from the shop but not in the shift sheet |
-| Monthly_Sales | Sales per month |
+| Checks | Each summary figure compared with its source: Match or Check |
+| Summary | Money out in four lines next to monthly sales, with a total under each side |
 
 ## Preview
 
@@ -62,6 +62,70 @@ flowchart LR
 **Checks: every summary figure against its source**
 
 <img src="assets/checks.png" alt="Checks: every summary figure against its source" width="100%">
+
+## Walkthrough: every tab in order
+
+The same order the work is done in. All data is made up.
+
+**1. Monthly sales**
+
+Sales for each month of the year.
+
+<img src="assets/walkthrough/01-monthly-sales.png" alt="1. Monthly sales" width="100%">
+
+**2. Supplier payments**
+
+Every payment to suppliers through the year, with the method as a coloured dropdown.
+
+<img src="assets/walkthrough/02-supplier-payments.png" alt="2. Supplier payments" width="100%">
+
+**3. New branch fit-out**
+
+Each fit-out cost for the new branch, grouped by type.
+
+<img src="assets/walkthrough/03-new-branch-fitout.png" alt="3. New branch fit-out" width="100%">
+
+**Fit-out type dropdown**
+
+Paint and finishing, furniture, air conditioning, shelving, lighting and signage.
+
+<img src="assets/walkthrough/03b-fitout-type-dropdown.png" alt="Fit-out type dropdown" width="100%">
+
+**4. Net salaries**
+
+Net salary paid to each employee each month.
+
+<img src="assets/walkthrough/04-salaries-net.png" alt="4. Net salaries" width="100%">
+
+**5. Salary advances**
+
+Advances paid to each employee each month, kept apart from net salary.
+
+<img src="assets/walkthrough/05-salaries-advances.png" alt="5. Salary advances" width="100%">
+
+**6. Salaries total**
+
+Net salaries plus advances per employee for the year.
+
+<img src="assets/walkthrough/06-salaries-total.png" alt="6. Salaries total" width="100%">
+
+**7. Unrecorded shop payments**
+
+Payments made from the shop that were not recorded in the shift sheet, collected so nothing is missed.
+
+<img src="assets/walkthrough/07-shop-unrecorded.png" alt="7. Unrecorded shop payments" width="100%">
+
+**8. Checks**
+
+Every total in the summary compared with its source list. Match means the numbers agree.
+
+<img src="assets/walkthrough/08-checks.png" alt="8. Checks" width="100%">
+
+**9. Summary**
+
+The year on one page: money out by type, sales by month, and sales minus money out.
+
+<img src="assets/walkthrough/09-summary.png" alt="9. Summary" width="100%">
 
 ## How I built it
 
