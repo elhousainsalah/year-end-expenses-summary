@@ -11,6 +11,9 @@ One all-formula summary of the year's money out against monthly sales, where eve
 > [!NOTE]
 > This is a demo rebuilt with **made-up data**. It shows how the real system was designed and built; no client or employer data is included.
 
+> [!TIP]
+> **Live dashboards:** [Sample dashboard](https://elhousainsalah.github.io/p/year-end/) · [Try it yourself](https://elhousainsalah.github.io/p/year-end/try.html) · [Google Sheet](https://docs.google.com/spreadsheets/d/1Zdz0VucjG_GZngdIWiuX-DpT3o_qMjpIs2Ba_AeJ1sc/edit?usp=sharing) · [Make your own copy](https://docs.google.com/spreadsheets/d/1Zdz0VucjG_GZngdIWiuX-DpT3o_qMjpIs2Ba_AeJ1sc/copy)
+
 ### Real project vs this demo
 
 | | Real project | This demo |
@@ -36,7 +39,7 @@ One all-formula summary of the year's money out against monthly sales, where eve
 
 ## Contents
 
-[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
+[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [All formulas](#all-formulas) · [Try it](#try-it-yourself) · [Data](#data) · [Limits](#limits) · [What I learned](#what-i-learned)
 
 ## The problem
 
@@ -199,28 +202,81 @@ The year on one page: money out by type, sales by month, and sales minus money o
 | **6** | Added a Checks tab that compares every summary figure with its source and flags any difference | IF, conditional formatting |
 | **7** | Reviewed each difference back to its source sheet before closing the year | Manual review |
 
-## Key formulas
+## All formulas
 
-```
-Suppliers total      =SUM(Supplier_Payments!D:D)
-Salaries total paid  =B2+C2            (net + advances)
-Monthly sales        =VLOOKUP(D2,Monthly_Sales!A:B,2,FALSE)
-Check                =IF(B2-C2=0,"Match","Check")
-```
+Every formula in the sheet, in tab order. The same list is in the sheet's `Formulas` tab.
+
+| # | Tab | Column | Header | Formula | What it does |
+|:---:|---|:---:|---|---|---|
+| 1 | Supplier_Payments | B | Month | `=TEXT(A2,"mmm")` | Turns the payment date into its month. |
+| 2 | New_Branch_Fitout | B | Month | `=TEXT(A2,"mmm")` | Turns the item date into its month. |
+| 3 | Salaries_Net | N | Total | `=SUM(B2:M2)` | Adds the employee's 12 months of net salary. |
+| 4 | Salaries_Advances | N | Total | `=SUM(B2:M2)` | Adds the employee's 12 months of advances. |
+| 5 | Salaries | A | Name | `=Salaries_Net!A2` | Brings the employee name. |
+| 6 | Salaries | B | Net Salaries | `=Salaries_Net!N2` | Brings the yearly net salary. |
+| 7 | Salaries | C | Advances | `=Salaries_Advances!N2` | Brings the yearly advances. |
+| 8 | Salaries | D | Total Paid | `=B2+C2` | Net salaries + advances. |
+| 9 | Salaries | Totals row | Totals | `=SUM(B2:B11)` | Total for each column. |
+| 10 | Shop_Unrecorded | B | Month | `=TEXT(A2,"mmm")` | Turns the payment date into its month. |
+| 11 | Checks | B | Summary Value | `=Summary!B2` | Brings the figure shown on the Summary. |
+| 12 | Checks | C | Source Value | `=SUM(Supplier_Payments!D:D)` | Supplier payments added from the payments list. |
+| 13 | Checks | D | Difference | `=B2-C2` | Summary value - source value. |
+| 14 | Checks | E | Result | `=IF(D2=0,"Match","Check")` | Match when the difference is 0, otherwise Check. |
+| 15 | Checks | B | Summary Value | `=Summary!B4` | Brings the figure shown on the Summary. |
+| 16 | Checks | C | Source Value | `=SUM(Salaries_Net!N2:N11)+SUM(Salaries_Advances!N2:N11)` | Net salaries + advances from the two salary grids. |
+| 17 | Checks | B | Summary Value | `=Summary!E14` | Brings the figure shown on the Summary. |
+| 18 | Checks | C | Source Value | `=SUM(Monthly_Sales!B:B)` | Monthly sales added from Monthly_Sales. |
+| 19 | Checks | B | Summary Value | `=Summary!B3` | Brings the figure shown on the Summary. |
+| 20 | Checks | C | Source Value | `=SUMIF(New_Branch_Fitout!C:C,"<>",New_Branch_Fitout!E:E)` | Fit-out items added from the itemised list. |
+| 21 | Checks | B | Summary Value | `=COUNTIF(Monthly_Sales!B2:B13,"")+COUNTIF(Monthly_Sales!B2:B13,0)` | Counts months with no sales recorded. |
+| 22 | Summary | B | Amount | `=SUM(Supplier_Payments!D:D)` | Suppliers: all supplier payments. |
+| 23 | Summary | E | Sales | `=VLOOKUP(D2,Monthly_Sales!A:B,2,FALSE)` | Brings each month's sales from Monthly_Sales. |
+| 24 | Summary | B | Amount | `=SUM(New_Branch_Fitout!E:E)` | New branch fit-out: all items. |
+| 25 | Summary | B | Amount | `=Salaries!D12` | Salaries: total paid from Salaries. |
+| 26 | Summary | B | Amount | `=SUM(Shop_Unrecorded!D:D)` | Unrecorded shop payments. |
+| 27 | Summary | E | Sales | `=SUM(E2:E13)` | Sales total for the year. |
+| 28 | Summary | B | Amount | `=E14-B6` | Sales minus money out. |
+| 29 | Summary | Totals row | Totals | `=SUM(B2:B5)` | Total money out. |
 
 ## Tools used
 
 `Google Sheets` · `SUM / SUMIF` · `VLOOKUP` · `Cross-sheet references` · `Conditional formatting`
 
-## Try the sample
+## Try it yourself
 
-Download [`sample/year_end_summary_sample.xlsx`](sample/year_end_summary_sample.xlsx): one year of made-up data for a shop with 10 suppliers (100 payments), 50 fit-out items and 10 employees.
+| | Link |
+|---|---|
+| Sample dashboard, with filters | [Open](https://elhousainsalah.github.io/p/year-end/) |
+| Try it yourself: change the rules or edit the data and everything recalculates | [Open](https://elhousainsalah.github.io/p/year-end/try.html) |
+| The Google Sheet, view only | [Open](https://docs.google.com/spreadsheets/d/1Zdz0VucjG_GZngdIWiuX-DpT3o_qMjpIs2Ba_AeJ1sc/edit?usp=sharing) |
+| Your own editable copy of the sheet | [Make a copy](https://docs.google.com/spreadsheets/d/1Zdz0VucjG_GZngdIWiuX-DpT3o_qMjpIs2Ba_AeJ1sc/copy) |
+| The sample as an Excel file | [Download](https://github.com/elhousainsalah/year-end-expenses-summary/raw/main/sample/year_end_summary_sample.xlsx) |
+
+## Data
+
+All data in this project is **made up for the demo**. No client or employer data is included.
+
+| Tab | What it holds |
+|---|---|
+| `Monthly_Sales` | 12 months of sales |
+| `Supplier_Payments` | 100 payments to 10 suppliers, Jan to Dec 2026 |
+| `New_Branch_Fitout` | 50 fit-out items in 10 types, May to Jul 2026 |
+| `Salaries_Net / Salaries_Advances / Salaries` | 10 employees, net salary and advances for the year |
+| `Shop_Unrecorded` | 10 shop payments that never reached the shift sheet |
+| `Checks` | 5 checks, one per summary line |
+| `Summary` | The year on one page |
+
+## Limits
+
+- Built for one business and one year. A new year starts from a fresh copy.
+- Sales come in as monthly totals, not receipt by receipt.
+- The Checks tab shows where a figure does not match its source. Tracing and fixing it at the source is still a manual step.
 
 ## Keywords
 
 `year-end closing` · `expense summary` · `financial reconciliation` · `cash out vs sales` · `audit checks` · `small business accounting` · `financial reporting` · `Google Sheets` · `Excel`
 
-## Skill this project added
+## What I learned
 
 Closing a year: pulling several systems into one summary and reconciling every figure back to its source.
 
